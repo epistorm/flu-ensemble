@@ -98,7 +98,9 @@
         .cov-play-btn:hover { background: #eef5f6; }
         .cov-row { display: flex; gap: 18px; align-items: flex-start; }
         .cov-row > svg { flex: 1 1 0; min-width: 0; height: auto; aspect-ratio: 320 / 250; }
-        .cov-captions { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 10px; }
+        .cov-row > #cov-fan { aspect-ratio: 440 / 250; }
+        @media (min-width: 621px) { .cov-row > #cov-fan { flex: 1.45 1 0; } }
+        .cov-captions { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; margin-top: 10px; }
         .cov-captions p { font-size: 12px; line-height: 1.45; color: #555; margin: 0; text-align: center; }
         .cov-captions strong { color: #10202f; }
         @media (max-width: 620px) { .cov-row { flex-direction: column; } .cov-row > svg { flex: 0 0 auto; width: 100%; } .cov-captions { grid-template-columns: 1fr; } }
@@ -227,12 +229,12 @@
         <details class="about-section" id="sec-overview" open>
         <summary><h2>Overview</h2></summary>
         <p>The Epistorm Ensemble produces weekly probabilistic forecasts of influenza hospital admissions for all 50 US states, Washington DC, and the US nationally. Forecasts are generated each week for horizons of 1 to 4 weeks ahead and submitted to the CDC's <a href="https://github.com/cdcepi/FluSight-forecast-hub" target="_blank">FluSight Forecast Hub</a>. This dashboard provides an interactive view of those forecasts along with evaluation metrics that compare performance against a baseline model and other contributing forecasters.</p>
-        <p>The forecasts are built from individual model submissions to the <a href="https://github.com/cdcepi/FluSight-forecast-hub" target="_blank">FluSight Forecast Hub</a>, and the observed admissions shown alongside them come from the FluSight target data (NHSN). Everything is refreshed automatically each Thursday: the pipeline fetches the latest model submissions, builds the ensemble forecasts, computes evaluation scores, and redeploys this dashboard.</p>
+        <p>The forecasts are built from individual model submissions to the <a href="https://github.com/cdcepi/FluSight-forecast-hub" target="_blank">FluSight Forecast Hub</a>, and the observed admissions shown alongside them come from the FluSight target data (NHSN). New data and forecasts are updated each Thursday throughout the influenza season. </p>
         </details>
 
         <details class="about-section" id="sec-models" open>
         <summary><h2>Contributing Models</h2></summary>
-        <p>The ensemble combines quantile forecasts from the individual models submitted to the CDC FluSight hub. Because the dashboard now includes past seasons, the full set spans more models than any single season: membership has grown from 4 models in 2023-24 to 7 in 2024-25, 10 in 2025-26, and 12 in 2026-27, and each week's ensemble uses whichever models submitted that week. The table below lists every contributing model and the seasons in which it participated.</p>
+        <p>The ensemble combines quantile forecasts from the individual models submitted to the CDC FluSight Forecast hub from teams that are affiliated with the Epistorm center. The dashboard includes forecasts of current and past influenza seasons. The number of models contributing to the Epistorm ensemble has grown from 4 in 2023-24 to 7 in 2024-25, 10 in 2025-26, and 13 in 2026-27, and each week's ensemble uses whichever models submitted that week. The table below lists every contributing model and the seasons in which it participated.</p>
         <table class="model-table">
             <thead>
                 <tr><th>Model</th><th>Description</th><th>Seasons</th></tr>
@@ -263,7 +265,7 @@
 
         <details class="about-section" id="sec-methods" open>
         <summary><h2>Ensemble Methods</h2></summary>
-        <p>Two ensemble methods are available on the dashboard:</p>
+        <p>There are multiple ways to aggregate multiple forecasts into a single prediction. Two ensemble methods are available on the dashboard:</p>
 
         <h3>Median Ensemble</h3>
         <p>For each quantile level, the ensemble value is the <strong>median</strong> across all contributing models' predictions at that quantile. This is a modified form of the Vincent averaging technique (<a href="https://books.google.com/books?hl=en&lr=&id=s9EsAAAAYAAJ&oi=fnd&pg=PA7&ots=PR_vKHh8bm&sig=e9xVLrSjT8U7XWNTxSNuLh8ZN3Y" target="_blank">Vincent, 1912</a>; <a href="https://royalsocietypublishing.org/rsif/article/20/198/20220659/90292/Context-dependent-representation-of-within-and" target="_blank">Howerton et al., 2023</a>). Using the median rather than the mean makes it robust to outliers and produces well-calibrated intervals.</p>
@@ -271,7 +273,7 @@
         <h3>Linear Opinion Pool (LOP) Ensemble</h3>
         <p>The LOP method (<a href="https://projecteuclid.org/journals/annals-of-mathematical-statistics/volume-32/issue-4/The-Opinion-Pool/10.1214/aoms/1177704873.full" target="_blank">Stone, 1961</a>; <a href="https://royalsocietypublishing.org/rsif/article/20/198/20220659/90292/Context-dependent-representation-of-within-and" target="_blank">Howerton et al., 2023</a>) combines the full cumulative distribution functions (CDFs) of each model rather than individual quantiles. For a given value, each model's CDF is evaluated and the results are averaged, producing a blended probability distribution. This approach better captures multi-modal uncertainty and model disagreement.</p>
 
-        <p>Both methods produce forecasts at 23 quantile levels (0.01 to 0.99), which are used to derive prediction intervals, trend categories, and activity levels. The explainer below walks through the three steps &mdash; the member models, how they are combined at the final forecast week, and the resulting ensemble &mdash; with the <strong>median</strong> and <strong>LOP</strong> ensembles drawn together so they can be compared directly. Drag <strong>model alignment</strong> to see how each one responds.</p>
+        <p>Both methods produce forecasts at 23 quantile levels (0.01 to 0.99), which are used to derive prediction intervals, trend categories, and activity levels. The explainer below walks through how contributing models are combined and the resulting ensemble, with the <strong>median</strong> and <strong>LOP</strong> ensembles drawn together so they can be compared directly. Vary <strong>model alignment</strong> to see how each method responds to different levels of alignment within individual models.</p>
 
         <div style="background:#f5f8f9;border:1px solid #dde7ea;border-radius:8px;padding:18px 20px 16px;margin:14px 0 20px">
             <div class="ens-title">Building the ensemble</div>
@@ -293,13 +295,13 @@
         <details class="about-section" id="sec-outputs" open>
         <summary><h2>Forecast Outputs</h2></summary>
         <h3>Quantile Forecasts</h3>
-        <p>The primary output is a set of quantile predictions for weekly influenza hospital admissions. These are visualized as fan charts on the dashboard, showing the median forecast along with 50% and 95% prediction intervals.</p>
+        <p>The ensemble produces a set of quantile predictions for weekly influenza hospital admissions from one to four weeks into the future. These are visualized on the dashboard with the median prediction along with prediction intervals that highlight uncertainty in the forecast. These quantile predictions are then used to identify characteristics of the predicted influenza trajectory, such as the trend and activity levels.</p>
 
         <h3>Trend Categories</h3>
         <p>Trend forecasts classify the expected change in hospitalizations into five categories: <em>large decrease</em>, <em>decrease</em>, <em>stable</em>, <em>increase</em>, and <em>large increase</em>. These are derived from the quantile forecasts by computing the probability that the change relative to the most recent observation falls within horizon-specific thresholds based on per-capita rates. This categorical-trend framework and its horizon-specific thresholds follow the approach of <a href="https://academic.oup.com/ofid/article/12/8/ofaf460/8221234" target="_blank">Mathis et al., 2025</a>, and a multi-season evaluation of these trend forecasts is presented in <a href="https://www.medrxiv.org/content/10.64898/2026.08.31.26361843v1" target="_blank">Davis et al., 2026</a>.</p>
         <div style="background:#f5f8f9;border:1px solid #dde7ea;border-radius:8px;padding:18px 20px 14px;margin:14px 0 20px">
             <p style="font-family:'Libre Franklin','Helvetica Neue',Arial,sans-serif;font-size:13.5px;font-weight:600;color:#10202f;margin:0 0 2px">How trend probabilities are read from the forecast</p>
-            <p style="font-family:'Libre Franklin','Helvetica Neue',Arial,sans-serif;font-size:13px;line-height:1.45;color:#555;margin:0 0 4px">The forecast fan (median with 50% and 90% prediction intervals) is compared with the last reported week. Bands measured from that week &mdash; <strong>stable</strong>, increase/decrease, and <strong>large</strong> &mdash; mark how big the change is; their boundaries come from the per-100,000 rate change and widen further ahead (a floor keeps changes under ~10 admissions Stable). For the selected week, the share of the forecast in each band is the probability of that trend; exact bounds for a state appear on the dashboard hover. <em>Drag the forecast, spread, or week to explore.</em></p>
+            <p style="font-family:'Libre Franklin','Helvetica Neue',Arial,sans-serif;font-size:13px;line-height:1.45;color:#555;margin:0 0 4px">Each forecast is compared with the last reported week, where predefined thresholds describe whether hospital admission are expected to increase, decrease, or remain stable compared to the most recent week. These boundaries are derived from the per-100,000 rate change and depend on how many weeks ahead a forecast is made. For the selected week, the share of the forecast in each band is the probability of that trend; exact bounds for a state appear on the dashboard hover. <em>Drag the forecast, spread, or week to explore.</em></p>
             <div class="exp-controls">
                 <div class="rng"><label for="trend-mid">Forecast 4 weeks ahead <output id="trend-mid-out"></output></label><input type="range" id="trend-mid" min="1000" max="22000" step="500" value="12000"></div>
                 <div><span class="exp-seg-label">Spread</span><span class="exp-seg" id="trend-spread"><button type="button" data-s="narrow">Narrow</button><button type="button" data-s="medium" class="active">Medium</button><button type="button" data-s="wide">Wide</button></span></div>
@@ -319,7 +321,7 @@
         <p>Activity level forecasts classify the expected hospitalization level into four categories: <em>Low</em>, <em>Moderate</em>, <em>High</em>, and <em>Very High</em>. Thresholds are defined for each location using the moving epidemic method (<a href="https://onlinelibrary.wiley.com/doi/10.1111/j.1750-2659.2012.00422.x" target="_blank">Vega et al., 2013</a>) applied to historical influenza hospitalization data. Activity level probabilities are computed from the forecast CDF evaluated at each threshold.</p>
         <div style="background:#f5f8f9;border:1px solid #dde7ea;border-radius:8px;padding:18px 20px 14px;margin:14px 0 20px">
             <p style="font-family:'Libre Franklin','Helvetica Neue',Arial,sans-serif;font-size:13.5px;font-weight:600;color:#10202f;margin:0 0 2px">How activity-level probabilities are read from the forecast</p>
-            <p style="font-family:'Libre Franklin','Helvetica Neue',Arial,sans-serif;font-size:13px;line-height:1.45;color:#555;margin:0 0 4px">The forecast is shown as a fan &mdash; the median with its 50% and 90% prediction intervals, widening further ahead. A state's moving-epidemic-method thresholds (the real United States national values) split the admissions axis into the four activity bands. For the selected week, the share of the forecast that falls in each band is the probability of that level, and the gauge points to the most likely one. <em>Drag the forecast, spread, or week to see the intervals and chances shift.</em></p>
+            <p style="font-family:'Libre Franklin','Helvetica Neue',Arial,sans-serif;font-size:13px;line-height:1.45;color:#555;margin:0 0 4px">A state's moving-epidemic-method thresholds split the admissions axis into the four activity bands. For the selected week, the share of the forecast that falls in each band is the probability of that level, and the gauge points to the most likely one. <em>Drag the forecast, spread, or week to see the intervals and chances shift.</em></p>
             <div class="exp-controls">
                 <div class="rng"><label for="act-mid">Forecast 4 weeks ahead <output id="act-mid-out"></output></label><input type="range" id="act-mid" min="6000" max="44000" step="500" value="22000"></div>
                 <div><span class="exp-seg-label">Spread</span><span class="exp-seg" id="act-spread"><button type="button" data-s="narrow">Narrow</button><button type="button" data-s="medium" class="active">Medium</button><button type="button" data-s="wide">Wide</button></span></div>
@@ -361,7 +363,7 @@
                 <svg id="wis-decomp" viewBox="0 0 300 230"></svg>
             </div>
             <div class="ens-captions wis-captions">
-                <p>The forecast is a median wrapped in nested <strong>prediction intervals</strong> (50–95%). The <strong>outcome</strong> is what actually happened that week.</p>
+                <p>The forecast is a median wrapped in nested <strong>prediction intervals</strong>. The <strong>outcome</strong> is what actually happened that week.</p>
                 <p>Each interval adds its <strong style="color:#1f7a8c">width</strong> plus a <strong>penalty</strong> if the outcome lands outside it. Inner intervals carry the largest weight, so they contribute most.</p>
                 <p>WIS is the <strong>weighted average</strong> of those interval scores (plus the median error), regrouped as <strong style="color:#1f7a8c">dispersion</strong> + <strong style="color:#e0a030">over&#8209;</strong> + <strong style="color:#d9704f">under&#8209;prediction</strong>.</p>
             </div>
@@ -377,13 +379,13 @@
             <svg id="wis-ratio-fig" viewBox="0 0 800 282" style="width:100%;height:auto;aspect-ratio:800/282;display:block"></svg>
             <div class="ens-captions" style="grid-template-columns:1fr 1fr 1fr">
                 <p>Across a season the <span style="color:#1f7a8c;font-weight:600">model</span> and the flat <span style="color:#bf8b30;font-weight:600">baseline</span> each issue a 4&#8209;week forecast. The baseline holds the last value flat; the model follows the recent trend.</p>
-                <p>Each forecast's actual <strong>WIS</strong> (bars) runs largest where <span style="color:#1a1a1a;font-weight:600">observed admissions</span> (black line) are biggest — the score tracks the magnitude of the data, so raw WIS can't be compared across weeks.</p>
-                <p><strong>Relative WIS</strong> divides the model's WIS by the baseline's, removing the magnitude. Below&nbsp;1 the model wins; above&nbsp;1 the baseline wins — as at the peak, where the model overshoots the turn.</p>
+                <p>Each forecast's actual <strong>WIS</strong> (bars) runs largest where <span style="color:#1a1a1a;font-weight:600">observed admissions</span> (black line) are biggest. The score tracks the magnitude of the data, so raw WIS can't be compared across weeks.</p>
+                <p><strong>Relative WIS</strong> divides the model's WIS by the baseline's, removing the magnitude. Below&nbsp;1 the model performs better; above&nbsp;1 the baseline does. </p>
             </div>
         </div>
 
         <h3>Prediction Interval Coverage</h3>
-        <p>Coverage measures calibration — whether prediction intervals contain the observed value at the expected rate (<a href="https://www.pnas.org/doi/10.1073/pnas.2113561119" target="_blank">Cramer et al., 2022</a>). For a given interval level $(1-\alpha)$, coverage is simply the fraction of forecasts where the observation falls within the interval:</p>
+        <p>Coverage measures calibration, or whether prediction intervals contain the observed value at the expected rate (<a href="https://www.pnas.org/doi/10.1073/pnas.2113561119" target="_blank">Cramer et al., 2022</a>). For a given interval level $(1-\alpha)$, coverage is simply the fraction of forecasts where the observation falls within the interval:</p>
         <p style="text-align:center">$\text{Coverage}_{1-\alpha} = \frac{1}{N} \sum_{i=1}^{N} \mathbf{1}\left\{ l_i^{(\alpha)} \leq y_i \leq u_i^{(\alpha)} \right\}$</p>
         <div style="background:#f5f8f9;border:1px solid #dde7ea;border-radius:8px;padding:18px 20px 16px;margin:14px 0 20px">
             <div class="ens-title">Is the model well calibrated?</div>
@@ -394,23 +396,15 @@
                 <div><button type="button" id="cov-play" class="cov-play-btn">&#9654; Play a season</button></div>
             </div>
             <div class="cov-row">
-                <svg id="cov-fan" viewBox="0 0 320 250"></svg>
+                <svg id="cov-fan" viewBox="0 0 440 250"></svg>
                 <svg id="cov-curve" viewBox="0 0 320 250"></svg>
             </div>
             <div class="cov-captions">
                 <p>A new data point arrives each week, and the model forecasts the weeks ahead (the shaded prediction intervals). The curve on the right tracks how often the outcomes land inside the highlighted interval across the season.</p>
-                <p>The coverage is <strong>averaged</strong> over every forecast made across the season, then plotted against the ideal. <strong>On</strong> the dashed line = calibrated; <strong>above</strong> = underconfident (intervals too wide); <strong>below</strong> = overconfident (too narrow).</p>
+                <p>The coverage is <strong>averaged</strong> over every forecast and every horizon across the season, then plotted against the ideal. <strong>On</strong> the dashed line = calibrated; <strong>above</strong> = underconfident (intervals too wide); <strong>below</strong> = overconfident (too narrow). Hover a forecast on the left to see its own horizons scored here.</p>
             </div>
             <p class="exp-read" id="cov-read" style="text-align:center;margin-top:10px"></p>
         </div>
-
-        <h3>Evaluation Controls</h3>
-        <p>The evaluations page allows filtering by:</p>
-        <ul>
-            <li><strong>Aggregation period:</strong> Full season, last 2 weeks, or last 4 weeks</li>
-            <li><strong>Forecast horizon:</strong> All horizons or individual weeks (1–4)</li>
-            <li><strong>Location:</strong> Hover or click on states to see location-specific metrics</li>
-        </ul>
 
         </details>
     </div>
@@ -890,24 +884,32 @@
         const read = document.getElementById("cov-read");
         const playBtn = document.getElementById("cov-play");
         const lvlSeg = document.getElementById("cov-lvl");
-        const GOLD = "#c98a2b", WEEKS = 24, yMax = 30000, XMAX = 25;
+        const GOLD = "#c98a2b", WEEKS = 12, yMax = 30000, XMAX = 13;
         let s = 1.0, phase = "idle", playT = WEEKS, timer = null;   // playT = latest data point revealed; idle = whole season
-        const PEAK = WEEKS * 0.42, SW = WEEKS * 0.16;
-        const season = t => 2600 + 13000 * Math.exp(-Math.pow((t - PEAK) / SW, 2));  // seasonal mean the forecast targets
-        const sig = t => 0.13 * Math.max(500, season(t)) + 900;                       // noise scale
+        const PEAK = WEEKS * 0.42, SWL = WEEKS * 0.135, SWR = WEEKS * 0.30;   // asymmetric: fast rise, gentle decline (no flat tail)
+        const season = t => 1500 + 20000 * Math.exp(-Math.pow((t - PEAK) / (t < PEAK ? SWL : SWR), 2));  // seasonal mean the forecast targets (tall, sharp flu peak)
+        const sig = t => 0.085 * Math.max(500, season(t)) + 700;                       // noise scale (tighter, so the peak reads clearly above the noise)
         const Zc = { 10: 0.126, 20: 0.253, 30: 0.385, 40: 0.524, 50: 0.674, 60: 0.841, 70: 1.036, 80: 1.282, 90: 1.645, 95: 1.960 };
         const curveLevels = [10, 20, 30, 40, 50, 60, 70, 80, 90, 95];
         // one realized noisy surveillance series over the season: obs(t) = seasonal mean + standardized noise
         const EPS = (function () {
-            let st = 1340; const rnd = () => { st = (st * 1103515245 + 12345) & 0x7fffffff; return st / 0x7fffffff; };
+            let st = 101567; const rnd = () => { st = (st * 1103515245 + 12345) & 0x7fffffff; return st / 0x7fffffff; };
             const out = [], n = WEEKS + 12;
             for (let i = 0; i < n; i += 2) { const u1 = Math.max(1e-9, rnd()), u2 = rnd(), r = Math.sqrt(-2 * Math.log(u1)); out.push(r * Math.cos(2 * Math.PI * u2)); out.push(r * Math.sin(2 * Math.PI * u2)); }
             return out.slice(0, n);
         })();
         const epsAt = t => EPS[t] || 0;
         const obs = t => Math.max(0, season(t) + epsAt(t) * sig(t));
+        // ---- a forecast is made on each forecast date w, over horizons h = 1..4 (target week w+h). Its median
+        //      carries that date's recent level forward and decays back toward the seasonal mean with horizon,
+        //      so forecasts made on different dates give different medians for the same target week. ----
+        const DR = 0.6, PHI = 0.55, GCO = 0.95;
+        const fbias = w => PHI * (obs(w) - season(w));                               // recent level vs climatology at the forecast date
+        const fmed = (w, h) => Math.min(yMax, season(w + h) + fbias(w) * Math.pow(DR, h));   // forecast median (detached from the data point)
+        const fsd = (w, h) => sig(w + h) * GCO * Math.sqrt(h);                       // forecast sd, widening with horizon
         const selLvl = () => +(lvlSeg.querySelector("button.active") || { dataset: { l: "90" } }).dataset.l;
-        const shownResid = () => d3.range(1, playT + 1).map(t => epsAt(t));   // residuals of the data points revealed so far
+        const shownResid = () => d3.range(0, playT).flatMap(w => d3.range(1, 5).filter(h => w + h <= playT).map(h => (obs(w + h) - fmed(w, h)) / fsd(w, h)));   // all forecast horizons whose target week has been revealed (same pool the per-forecast panels draw from)
+        const forecastResid = w => d3.range(1, 5).filter(h => w + h <= playT).map(h => (obs(w + h) - fmed(w, h)) / fsd(w, h));   // the 4 horizons of a single forecast
         const empCov = (L, resids) => { const z = Zc[L] * s; let c = 0; resids.forEach(r => { if (Math.abs(r) <= z) c++; }); return c / Math.max(1, resids.length); };
 
         document.querySelectorAll("#cov-cal button").forEach(b => b.addEventListener("click", () => {
@@ -931,41 +933,60 @@
 
         function drawSeason() {
             fanSvg.selectAll("*").remove();
-            const W = 320, H = 250, m = { t: 24, r: 16, b: 32, l: 44 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
+            const W = 440, H = 250, m = { t: 24, r: 16, b: 32, l: 44 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
             const g = fanSvg.append("g").attr("transform", `translate(${m.l},${m.t})`);
             g.append("text").attr("x", -m.l + 2).attr("y", -12).attr("font-family", F).attr("font-size", "12px").attr("font-weight", 700).attr("fill", "#10202f").text("Forecasts across a season");
             const x = d3.scaleLinear().domain([0, XMAX]).range([0, iw]), y = d3.scaleLinear().domain([0, yMax]).range([ih, 0]);
             const ya = g.append("g").call(d3.axisLeft(y).ticks(4).tickFormat(d3.format("~s"))); ya.selectAll("text").attr("font-family", F).attr("font-size", "9px").attr("fill", "#999"); ya.selectAll("line").attr("stroke", "#eee"); ya.select(".domain").attr("stroke", "#ccc");
             const L = selLvl(), zsel = Zc[L] * s, playing = phase === "playing";
-            // Each week the model issues one 4-week-ahead forecast (a fan springing from that week's data
-            // point and widening with horizon). New forecasts are added week by week during play; at rest the
-            // whole season of weekly forecasts is shown.
-            const hf = h => Math.sqrt(h);                                   // horizon widening; hf(1)=1 = the scored 1-week interval
-            const ctr = (w, h) => h === 0 ? Math.min(yMax, obs(w)) : Math.min(yMax, season(w + h));
+            // Each forecast date w issues a 4-week-ahead cone (horizons 1-4), centred on that date's forecast
+            // median fmed(w,h) — detached from the data point and distinct per forecast date.
             const fanBand = (w, zz) => {
-                const hs = d3.range(0, 5).filter(h => w + h <= XMAX);
+                const hs = d3.range(1, 5).filter(h => w + h <= XMAX);
+                if (!hs.length) return null;
                 return d3.area().x(h => x(w + h))
-                    .y0(h => y(Math.max(0, ctr(w, h) - zz * sig(w + h) * s * hf(h))))
-                    .y1(h => y(Math.min(yMax, ctr(w, h) + zz * sig(w + h) * s * hf(h))))
-                    .curve(d3.curveMonotoneX)(hs);
+                    .y0(h => y(Math.max(0, fmed(w, h) - zz * s * fsd(w, h))))
+                    .y1(h => y(Math.min(yMax, fmed(w, h) + zz * s * fsd(w, h))))
+                    .curve(d3.curveLinear)(hs);
             };
-            const medLine = w => { const hs = d3.range(0, 5).filter(h => w + h <= XMAX); return d3.line().x(h => x(w + h)).y(h => y(ctr(w, h))).curve(d3.curveMonotoneX)(hs); };
+            const medLine = w => { const hs = d3.range(1, 5).filter(h => w + h <= XMAX); return hs.length ? d3.line().x(h => x(w + h)).y(h => y(Math.min(yMax, fmed(w, h)))).curve(d3.curveLinear)(hs) : null; };
+            const drawCone = (w, fillOp) => { const d = fanBand(w, Zc[L]); if (d) g.append("path").attr("d", d).attr("fill", ACCENT).attr("fill-opacity", fillOp); };
             // show only the selected interval (the one chosen in "Highlight interval")
             if (playing) {
-                // forecasts issued in earlier weeks, faded; the current week's forecast emphasized
-                d3.range(1, playT).forEach(w => g.append("path").attr("d", fanBand(w, Zc[L])).attr("fill", ACCENT).attr("opacity", 0.07));
-                g.append("path").attr("d", fanBand(playT, Zc[L])).attr("fill", ACCENT).attr("opacity", 0.22);
-                g.append("path").attr("d", medLine(playT)).attr("fill", "none").attr("stroke", ACCENT).attr("stroke-width", 1.6).attr("opacity", 0.9);
+                // forecasts issued so far, faded; the current week's forecast emphasized
+                d3.range(0, playT).forEach(w => drawCone(w, 0.06));
+                drawCone(playT, 0.22);
+                const ml = medLine(playT); if (ml) g.append("path").attr("d", ml).attr("fill", "none").attr("stroke", ACCENT).attr("stroke-width", 1.6).attr("opacity", 0.9);
             } else {
-                // whole season: every week's selected-level forecast, overlapping into a seasonal band
-                d3.range(1, WEEKS + 1).forEach(w => g.append("path").attr("d", fanBand(w, Zc[L])).attr("fill", ACCENT).attr("opacity", 0.1));
-                g.append("path").datum(d3.range(0, XMAX + 0.001, 1)).attr("d", d3.line().x(p => x(p)).y(p => y(Math.min(yMax, season(p)))).curve(d3.curveMonotoneX)).attr("fill", "none").attr("stroke", ACCENT).attr("stroke-width", 1.3).attr("opacity", 0.6);
+                // whole season: one 4-week forecast issued each week (starting before the first data point),
+                // tinted along the dashboard's activity scale. Hover highlights the forecast made that week.
+                const coneColor = d3.interpolateRgbBasis(["#9CD8D3", "#4B9AC1", "#4D6891"]);
+                d3.range(0, WEEKS).forEach(w => {
+                    const d = fanBand(w, Zc[L]); if (!d) return;
+                    const col = coneColor(w / Math.max(1, WEEKS - 1));
+                    g.append("path").attr("class", "fc-cone").attr("data-w", w).attr("d", d).attr("fill", col).attr("fill-opacity", 0.12).style("pointer-events", "none");
+                    const ml = medLine(w); if (ml) g.append("path").attr("class", "fc-med").attr("data-w", w).attr("d", ml).attr("fill", "none").attr("stroke", col).attr("stroke-width", 1.2).attr("stroke-opacity", 0.7).style("pointer-events", "none");
+                });
+                const guide = g.append("line").attr("y1", 0).attr("y2", ih).attr("stroke", ACCENT_DK).attr("stroke-width", 1).attr("stroke-dasharray", "3,3").attr("opacity", 0).style("pointer-events", "none");
+                const hlab = g.append("text").attr("y", -2).attr("text-anchor", "middle").attr("font-family", F).attr("font-size", "9px").attr("font-weight", 600).attr("fill", ACCENT_DK).attr("opacity", 0).style("pointer-events", "none");
+                let hoverW = null;
+                const setHiFc = w => {
+                    g.selectAll(".fc-cone").attr("fill-opacity", function () { return w == null ? 0.12 : (+this.getAttribute("data-w") === w ? 0.34 : 0.04); });
+                    g.selectAll(".fc-med").attr("stroke-opacity", function () { return w == null ? 0.7 : (+this.getAttribute("data-w") === w ? 1 : 0.1); }).attr("stroke-width", function () { return (w != null && +this.getAttribute("data-w") === w) ? 2.4 : 1.2; });
+                    if (w == null) { guide.attr("opacity", 0); hlab.attr("opacity", 0); }
+                    else { guide.attr("x1", x(w)).attr("x2", x(w)).attr("opacity", 0.5); hlab.attr("x", x(w)).attr("opacity", 1).text("forecast made wk " + w); }
+                    // the coverage panel on the right follows the hovered forecast
+                    if (w !== hoverW) { hoverW = w; drawCal(w == null ? undefined : w); narrate(w == null ? undefined : w); }
+                };
+                g.append("rect").attr("x", 0).attr("y", 0).attr("width", iw).attr("height", ih).attr("fill", "transparent").style("cursor", "crosshair")
+                    .on("mousemove", function (ev) { setHiFc(Math.max(0, Math.min(WEEKS - 1, Math.round(x.invert(d3.pointer(ev, this)[0]))))); })
+                    .on("mouseleave", () => setHiFc(null));
             }
             // observed surveillance line (black) + outcome dots, up to the latest data point
-            const hist = d3.range(0, playT + 0.001, 1).map(t => ({ t, v: Math.min(yMax, obs(t)) }));
-            g.append("path").datum(hist).attr("d", d3.line().x(p => x(p.t)).y(p => y(p.v)).curve(d3.curveMonotoneX)).attr("fill", "none").attr("stroke", "#1a1a1a").attr("stroke-width", 1.3);
+            const hist = d3.range(1, playT + 0.001, 1).map(t => ({ t, v: Math.min(yMax, obs(t)) }));
+            g.append("path").datum(hist).attr("d", d3.line().x(p => x(p.t)).y(p => y(p.v)).curve(d3.curveLinear)).attr("fill", "none").attr("stroke", "#1a1a1a").attr("stroke-width", 1.3).style("pointer-events", "none");
             d3.range(1, playT + 1).forEach(t => {
-                g.append("circle").attr("cx", x(t)).attr("cy", y(Math.min(yMax, obs(t)))).attr("r", 3).attr("fill", "#1a1a1a").attr("stroke", "#fff").attr("stroke-width", 1);
+                g.append("circle").attr("cx", x(t)).attr("cy", y(Math.min(yMax, obs(t)))).attr("r", 3).attr("fill", "#1a1a1a").attr("stroke", "#fff").attr("stroke-width", 1).style("pointer-events", "none");
             });
             // "now" marker at the latest data point during play
             if (playing && playT < XMAX) {
@@ -973,20 +994,23 @@
                 g.append("text").attr("x", x(playT)).attr("y", -2).attr("text-anchor", "middle").attr("font-family", F).attr("font-size", "8.5px").attr("font-weight", 600).attr("fill", ACCENT_DK).text("now");
             }
             g.append("line").attr("x1", 0).attr("x2", iw).attr("y1", ih).attr("y2", ih).attr("stroke", "#ccc");
-            const xa = g.append("g").attr("transform", `translate(0,${ih})`).call(d3.axisBottom(x).tickValues([0, 5, 10, 15, 20, 25]).tickFormat(d => "wk " + d)); xa.selectAll("text").attr("font-family", F).attr("font-size", "8.5px").attr("fill", "#999"); xa.selectAll("line").attr("stroke", "#ccc"); xa.select(".domain").attr("stroke", "#ccc");
+            const xa = g.append("g").attr("transform", `translate(0,${ih})`).call(d3.axisBottom(x).tickValues([0, 4, 8, 12]).tickFormat(d => "wk " + d)); xa.selectAll("text").attr("font-family", F).attr("font-size", "8.5px").attr("fill", "#999"); xa.selectAll("line").attr("stroke", "#ccc"); xa.select(".domain").attr("stroke", "#ccc");
             // legend (top-right, in the empty upper corner)
-            const lg = g.append("g").attr("transform", `translate(${iw - 96},2)`);
+            const lg = g.append("g").attr("transform", `translate(${iw - 108},2)`);
             lg.append("circle").attr("cx", 4).attr("cy", 2).attr("r", 3).attr("fill", "#1a1a1a").attr("stroke", "#fff").attr("stroke-width", 1);
-            lg.append("text").attr("x", 12).attr("y", 5).attr("font-family", F).attr("font-size", "9px").attr("fill", "#555").text("observed outcome");
-            lg.append("rect").attr("x", 1).attr("y", 12).attr("width", 6).attr("height", 7).attr("fill", ACCENT).attr("opacity", 0.35);
-            lg.append("text").attr("x", 12).attr("y", 18).attr("font-family", F).attr("font-size", "9px").attr("fill", "#555").text("forecast interval");
+            lg.append("text").attr("x", 14).attr("y", 5).attr("font-family", F).attr("font-size", "9px").attr("fill", "#555").text("observed outcome");
+            lg.append("line").attr("x1", 0).attr("x2", 8).attr("y1", 15).attr("y2", 15).attr("stroke", "#4B9AC1").attr("stroke-width", 1.8);
+            lg.append("text").attr("x", 14).attr("y", 18).attr("font-family", F).attr("font-size", "9px").attr("fill", "#555").text("forecast median");
+            lg.append("rect").attr("x", 1).attr("y", 25).attr("width", 7).attr("height", 7).attr("fill", "#4B9AC1").attr("opacity", 0.3);
+            lg.append("text").attr("x", 14).attr("y", 31).attr("font-family", F).attr("font-size", "9px").attr("fill", "#555").text("prediction interval");
         }
 
-        function drawCal() {
+        function drawCal(focus) {
             calSvg.selectAll("*").remove();
             const W = 320, H = 250, m = { t: 24, r: 14, b: 40, l: 48 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
             const g = calSvg.append("g").attr("transform", `translate(${m.l},${m.t})`);
-            g.append("text").attr("x", -m.l + 2).attr("y", -12).attr("font-family", F).attr("font-size", "12px").attr("font-weight", 700).attr("fill", "#10202f").text("Coverage over the season");
+            const focused = focus != null;
+            g.append("text").attr("x", -m.l + 2).attr("y", -12).attr("font-family", F).attr("font-size", "12px").attr("font-weight", 700).attr("fill", focused ? "#4B9AC1" : "#10202f").text(focused ? "Coverage · forecast from wk " + focus : "Coverage over the season");
             const x = d3.scaleLinear().domain([0, 100]).range([0, iw]), y = d3.scaleLinear().domain([0, 100]).range([ih, 0]);
             const xa = g.append("g").attr("transform", `translate(0,${ih})`).call(d3.axisBottom(x).ticks(5).tickFormat(d => d + "%")); xa.selectAll("text").attr("font-family", F).attr("font-size", "9px").attr("fill", "#999"); xa.selectAll("line").attr("stroke", "#ccc"); xa.select(".domain").attr("stroke", "#ccc");
             const ya = g.append("g").call(d3.axisLeft(y).ticks(5).tickFormat(d => d + "%")); ya.selectAll("text").attr("font-family", F).attr("font-size", "9px").attr("fill", "#999"); ya.selectAll("line").attr("stroke", "#eee"); ya.select(".domain").attr("stroke", "#ccc");
@@ -998,21 +1022,27 @@
             g.append("text").attr("x", x(84)).attr("y", y(13)).attr("text-anchor", "end").attr("font-family", F).attr("font-size", "9px").attr("font-style", "italic").attr("fill", "#aeb9bd").text("too narrow");
             const ang = Math.atan2(-ih, iw) * 180 / Math.PI;
             g.append("text").attr("transform", `translate(${x(63)},${y(63)}) rotate(${ang})`).attr("dy", 13).attr("text-anchor", "middle").attr("font-family", F).attr("font-size", "9px").attr("font-style", "italic").attr("fill", "#9aa8ad").text("well calibrated");
-            const resids = shownResid();
+            const resids = focused ? forecastResid(focus) : shownResid();
+            const curveCol = focused ? "#4B9AC1" : ACCENT;
             const pts = curveLevels.map(L => ({ L, e: empCov(L, resids) * 100 }));
-            g.append("path").datum(pts).attr("d", d3.line().x(d => x(d.L)).y(d => y(d.e)).curve(d3.curveMonotoneX)).attr("fill", "none").attr("stroke", ACCENT).attr("stroke-width", 2.4);
-            pts.forEach(p => g.append("circle").attr("cx", x(p.L)).attr("cy", y(p.e)).attr("r", 2.4).attr("fill", ACCENT));
+            g.append("path").datum(pts).attr("d", d3.line().x(d => x(d.L)).y(d => y(d.e)).curve(focused ? d3.curveStepAfter : d3.curveMonotoneX)).attr("fill", "none").attr("stroke", curveCol).attr("stroke-width", 2.4);
+            pts.forEach(p => g.append("circle").attr("cx", x(p.L)).attr("cy", y(p.e)).attr("r", focused ? 3 : 2.4).attr("fill", curveCol));
             const lv = selLvl(), se = empCov(lv, resids) * 100;
             const col = Math.abs(se - lv) <= 6 ? GOOD : (se < lv ? BAD : GOLD);
             g.append("line").attr("x1", x(lv)).attr("x2", x(lv)).attr("y1", ih).attr("y2", y(se)).attr("stroke", "#ccc").attr("stroke-dasharray", "3,2");
             g.append("circle").attr("cx", x(lv)).attr("cy", y(se)).attr("r", 5).attr("fill", col).attr("stroke", "#fff").attr("stroke-width", 1.3);
-            if (phase === "playing") g.append("text").attr("x", iw).attr("y", -1).attr("text-anchor", "end").attr("font-family", F).attr("font-size", "10px").attr("font-weight", 700).attr("fill", "#888").text("week " + playT + " / " + WEEKS);
+            if (focused) g.append("text").attr("x", iw).attr("y", -1).attr("text-anchor", "end").attr("font-family", F).attr("font-size", "10px").attr("font-weight", 700).attr("fill", "#4B9AC1").text(resids.length + " horizon" + (resids.length === 1 ? "" : "s"));
+            else if (phase === "playing") g.append("text").attr("x", iw).attr("y", -1).attr("text-anchor", "end").attr("font-family", F).attr("font-size", "10px").attr("font-weight", 700).attr("fill", "#888").text("week " + playT + " / " + WEEKS);
         }
 
-        function draw() {
-            drawSeason();
-            drawCal();
-            const lv = selLvl(), resids = shownResid(), e = Math.round(empCov(lv, resids) * 100);
+        function narrate(focus) {
+            const lv = selLvl();
+            if (focus != null) {
+                const r = forecastResid(focus), inLv = r.filter(v => Math.abs(v) <= Zc[lv] * s).length;
+                read.innerHTML = `<strong style="color:#357f9e">Forecast made at week ${focus}:</strong> <strong>${inLv}</strong> of its <strong>${r.length}</strong> horizon${r.length === 1 ? "" : "s"} landed inside the <strong>${lv}%</strong> interval.`;
+                return;
+            }
+            const resids = shownResid(), e = Math.round(empCov(lv, resids) * 100);
             if (phase === "playing") {
                 read.innerHTML = `<strong>Week ${playT} of ${WEEKS}:</strong> so far, its <strong>${lv}%</strong> intervals have contained <strong>${e}%</strong> of the outcomes seen.`;
             } else {
@@ -1020,8 +1050,13 @@
                     : s < 1 ? `<strong style="color:${BAD}">overconfident</strong> (intervals too narrow)`
                             : `<strong style="color:${GOLD}">underconfident</strong> (intervals too wide)`;
                 const where = Math.abs(e - lv) <= 6 ? "on" : (e < lv ? "below" : "above");
-                read.innerHTML = `Across the season, its <strong>${lv}%</strong> intervals cover <strong>${e}%</strong> of outcomes on average, so the model is ${verdict}, its curve sitting <strong>${where}</strong> the diagonal.`;
+                read.innerHTML = `Across every forecast and horizon this season, its <strong>${lv}%</strong> intervals cover <strong>${e}%</strong> of outcomes on average, so the model is ${verdict}, its curve sitting <strong>${where}</strong> the diagonal.`;
             }
+        }
+        function draw() {
+            drawSeason();
+            drawCal();
+            narrate();
         }
         draw();
     })();
