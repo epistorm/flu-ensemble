@@ -737,7 +737,7 @@ function drawHoverWisTimeSeries(fips) {
         .attr("preserveAspectRatio", "xMidYMid meet");
     svg.selectAll("*").remove();
 
-    const margin = { top: 22, right: 56, bottom: 30, left: 52 };
+    const margin = { top: 22, right: 56, bottom: 42, left: 52 };
     const innerW = EVAL_TS_W - margin.left - margin.right;
     const innerH = EVAL_TS_H - margin.top - margin.bottom;
     const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
@@ -824,10 +824,13 @@ function drawHoverWisTimeSeries(fips) {
         .attr("text-anchor", "middle").attr("font-family", EVAL_FONT)
         .attr("font-size", "8px").attr("fill", "#666").text(getMetricLabel());
 
-    // X axis
+    // X axis — fewer ticks and angled labels so dates don't overlap on this narrow chart
+    const xTickCount = Math.max(3, Math.min(6, Math.floor(innerW / 45)));
     g.append("g").attr("transform", `translate(0,${innerH})`)
-        .call(d3.axisBottom(x).ticks(5).tickFormat(d3.timeFormat("%b %d")))
-        .selectAll("text").attr("font-family", EVAL_FONT).attr("font-size", "9px");
+        .call(d3.axisBottom(x).ticks(xTickCount).tickFormat(d3.timeFormat("%b %d")))
+        .selectAll("text").attr("font-family", EVAL_FONT).attr("font-size", "9px")
+        .attr("transform", "rotate(-35)").attr("text-anchor", "end")
+        .attr("dx", "-0.4em").attr("dy", "0.5em");
 
     // Reference line for WIS relative
     if (evalMetric === "wis_relative") {
